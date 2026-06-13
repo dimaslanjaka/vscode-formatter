@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import fs from 'fs-extra';
 import { runPhpCsFixer } from './spawner/php-cs-fixer.js';
-import { execAsyncPhpcbf } from './spawner/phpcbf.js';
+import { runPhpcbf } from './spawner/phpcbf.js';
 import { log } from './logs.mjs';
 
 export async function activate(context: vscode.ExtensionContext) {
@@ -21,7 +21,7 @@ export async function activate(context: vscode.ExtensionContext) {
         try {
           log('Executing formatter...');
           if (tool === 'phpcbf') {
-            await execAsyncPhpcbf('phpcbf', ['--no-patch', filePath]);
+            await runPhpcbf(filePath);
           } else {
             await runPhpCsFixer(filePath);
           }
