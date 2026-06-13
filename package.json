@@ -48,16 +48,7 @@
           "default": "phpcbf",
           "description": "Select formatter backend."
         },
-        "VSCodeFormatter.phpcbfPath": {
-          "type": "string",
-          "default": "phpcbf",
-          "description": "Path to phpcbf executable path."
-        },
-        "VSCodeFormatter.phpCsFixerPath": {
-          "type": "string",
-          "default": "php-cs-fixer",
-          "description": "Path to php-cs-fixer executable path."
-        },
+        
         "VSCodeFormatter.blackPath": {
           "type": "string",
           "default": "black",
