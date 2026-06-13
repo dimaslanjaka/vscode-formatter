@@ -1,0 +1,16 @@
+{
+    "name": "dimaslanjaka/vscode-formatter",
+    "description": "VSCode Formatter",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "dimaslanjaka",
+            "email": "dimaslanjaka@gmail.com"
+        }
+    ],
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "squizlabs/php_codesniffer": "^4.0"
+    }
+}

@@ -1,0 +1,134 @@
+{
+  "name": "vscode-formatter",
+  "displayName": "VSCode Formatter",
+  "description": "Format PHP (php-cs-fixer, phpcbf) and Python (black) files in VS Code",
+  "version": "1.0.0",
+  "publisher": "dimaslanjaka",
+  "license": "ISC",
+  "type": "module",
+  "main": "./out/extension.cjs",
+  "module": "./out/extension.mjs",
+  "files": [
+    "out/"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Formatters"
+  ],
+  "keywords": [
+    "formatter",
+    "php",
+    "python",
+    "code-formatting",
+    "phpcbf",
+    "php-cs-fixer",
+    "black",
+    "style-checker"
+  ],
+  "tags": [
+    "php-formatter",
+    "python-formatter",
+    "code-style"
+  ],
+  "activationEvents": [
+    "onLanguage:php",
+    "onCommand:editor.action.formatDocument"
+  ],
+  "contributes": {
+    "configuration": {
+      "properties": {
+        "VSCodeFormatter.phpToolFormatter": {
+          "type": "string",
+          "enum": [
+            "phpcbf",
+            "php-cs-fixer"
+          ],
+          "default": "phpcbf",
+          "description": "Select formatter backend."
+        },
+        "VSCodeFormatter.phpcbfPath": {
+          "type": "string",
+          "default": "phpcbf",
+          "description": "Path to phpcbf executable path."
+        },
+        "VSCodeFormatter.phpCsFixerPath": {
+          "type": "string",
+          "default": "php-cs-fixer",
+          "description": "Path to php-cs-fixer executable path."
+        },
+        "VSCodeFormatter.blackPath": {
+          "type": "string",
+          "default": "black",
+          "description": "Path to black executable path."
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "php",
+        "extensions": [
+          ".php"
+        ]
+      },
+      {
+        "id": "python",
+        "extensions": [
+          ".py"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "build": "rollup -c",
+    "clean": "npx -y rimraf out",
+    "compile": "npm run build",
+    "test": "node --disable-warning=ExperimentalWarning --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --detectOpenHandles --config jest.config.mjs",
+    "vscode:prepare": "npm run compile && node scripts/populate-demo.js"
+  },
+  "dependencies": {
+    "fs-extra": "^11.3.5",
+    "sbg-utility": "^2.0.11",
+    "upath": "^3.0.7"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/preset-typescript": "^7.29.7",
+    "@dimaslanjaka/eslint-base-config": "^1.0.2",
+    "@jest/globals": "^30.4.1",
+    "@rollup/plugin-babel": "^7.1.0",
+    "@rollup/plugin-commonjs": "^29.0.3",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@types/babel__core": "^7",
+    "@types/fs-extra": "^11",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.9.3",
+    "@types/vscode": "^1.120.0",
+    "binary-collections": "^2.0.15",
+    "eslint": "9",
+    "generator-code": "^1.11.18",
+    "globals": "^17.6.0",
+    "jest": "^30.4.2",
+    "prettier": "^3.8.4",
+    "rollup": "^4.61.1",
+    "ts-jest": "^29.4.11",
+    "typescript": "^6.0.3",
+    "yo": "^7.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dimaslanjaka/vscode-php-formatter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dimaslanjaka/vscode-php-formatter/issues"
+  },
+  "homepage": "https://github.com/dimaslanjaka/vscode-php-formatter#readme",
+  "packageManager": "yarn@4.13.0",
+  "resolutions": {
+    "binary-collections": "https://github.com/dimaslanjaka/bin/raw/f90d9cbb1fa7ddcb2e356b86794676449a5012bc/releases/bin.tgz",
+    "cross-spawn": "https://github.com/dimaslanjaka/node-cross-spawn/raw/645f2ab49603b55fa9609e54a43a76dfa6caa114/release/cross-spawn.tgz",
+    "sbg-utility": "https://github.com/dimaslanjaka/static-blog-generator/raw/1ca385787f7287155b547c5b97d5ffd5bcfab482/packages/sbg-utility/release/sbg-utility.tgz",
+    "@dimaslanjaka/eslint-base-config": "https://github.com/dimaslanjaka/eslint-base-config/raw/8e2fe9eae97117a187f49711eb7abee755123dd9/release/dimaslanjaka-eslint-base-config.tgz"
+  }
+}

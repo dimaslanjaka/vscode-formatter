@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/**
+!node_modules/@types/**
+!node_modules/sbg-utility/**
+
+# Build output (we keep only compiled files)
+src/**
+test/**
+.vscode/**
+.vscode-test/**
+*.map
+
+# Misc
+.git/**
+*.log
+npm-debug.log
+yarn-error.log
+tsconfig.json
+.eslintrc*
+.prettierrc*
+.prettierignore
+eslint.config.js
+README_images/**
