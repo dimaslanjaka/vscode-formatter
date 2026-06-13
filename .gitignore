@@ -80,3 +80,8 @@ tmp/
 *.lock
 .yarn/
 bin/composer*
+
+.opencode/*
+!.opencode/opencode.*
+!.opencode/agents/
+!.opencode/commands/
