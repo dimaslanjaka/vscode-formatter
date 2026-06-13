@@ -1,10 +1,7 @@
-// Script to populate demo data
-
-import fs from 'fs-extra';
-import path from 'upath';
-import { demoFolder } from './env.js';
 import { writefile } from 'sbg-utility/dist/utils/index-exports';
+import path from 'upath';
 import { fileURLToPath } from 'url';
+import { demoFolder } from './env.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -39,26 +36,6 @@ echo "Non-positive";
 
   writefile(forLoopFile, forLoopContent);
   writefile(ifElseFile, ifElseContent);
-
-  // Copy PHAR files to demo/vendor/bin
-  const vendorBin = path.join(demoFolder, 'vendor', 'bin');
-  if (!fs.existsSync(vendorBin)) {
-    fs.mkdirSync(vendorBin, { recursive: true });
-  }
-
-  const sourceVendorBin = path.join(__dirname, '..', 'vendor', 'bin');
-  const phars = ['php-cs-fixer.phar', 'phpcbf.phar'];
-
-  for (const phar of phars) {
-    const src = path.join(sourceVendorBin, phar);
-    const dest = path.join(vendorBin, phar);
-    if (fs.existsSync(src)) {
-      fs.copyFileSync(src, dest);
-      console.log(`Copied ${phar} to demo/vendor/bin/`);
-    } else {
-      console.warn(`Source ${phar} not found, skipping copy.`);
-    }
-  }
 
   console.log('Demo files populated successfully.');
 }
