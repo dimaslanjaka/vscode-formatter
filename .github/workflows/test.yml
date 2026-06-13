@@ -50,3 +50,12 @@ jobs:
           else
             echo "Skipping missing test file: test/php-cs-fixer.test.ts"
           fi
+      - name: 🧪 Run tests in test/phpcbf.test.ts
+        id: run-test-phpcbf-test-ts
+        shell: bash
+        run: >-
+          if [ -f "test/phpcbf.test.ts" ]; then
+            node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --forceExit --testTimeout=120000 --detectOpenHandles --bail=1 --testPathPatterns="phpcbf.test.ts"
+          else
+            echo "Skipping missing test file: test/phpcbf.test.ts"
+          fi

@@ -1,10 +1,11 @@
-import { beforeAll, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import fs from 'fs-extra';
 import * as glob from 'glob';
-import path from 'upath';
-import { writefile } from 'sbg-utility';
 import { execSync } from 'node:child_process';
 import util from 'node:util';
+import { writefile } from 'sbg-utility';
+import path from 'upath';
+import { phpCsFixerInstaller } from '../src/installer/php-cs-fixer-installer.mjs';
 
 const logPath = 'tmp/logs/php-cs-fixer.log';
 const internalLog = (...data: any[]) =>
@@ -17,6 +18,11 @@ jest.mock('../src/logs.mjs', () => ({
 let runPhpCsFixer: any;
 
 const TEST_DIR = path.resolve(__dirname, '../demo');
+const populatePhp = () =>
+  execSync(
+    `node --disable-warning=ExperimentalWarning --experimental-vm-modules "${path.join(__dirname, '../scripts/populate-demo.js')}"`,
+    { stdio: 'pipe' }
+  );
 
 beforeAll(async () => {
   writefile(logPath, '');
@@ -24,25 +30,31 @@ beforeAll(async () => {
   ({ runPhpCsFixer } = await import('../src/spawner/php-cs-fixer.js'));
 });
 
+afterAll(() => fs.emptyDirSync(TEST_DIR));
+
 beforeEach(async () => {
   const testName = expect.getState().currentTestName;
   internalLog('\n' + '='.repeat(5), testName, '='.repeat(5) + '\n');
 
-  execSync(
-    `node --disable-warning=ExperimentalWarning --experimental-vm-modules "${path.join(__dirname, '../scripts/populate-demo.js')}"`,
-    { stdio: 'pipe' }
-  );
+  populatePhp();
 });
 
 describe('php-cs-fixer.runPhpCsFixer (integration)', () => {
-  const files = glob.globSync('**/*.php', { cwd: TEST_DIR });
-  for (const f of files) {
-    const file = path.join(TEST_DIR, f);
-    it(`runPhpCsFixer should format ${file}`, async () => {
+  it('should auto download php-cs-fixer.phar', async () => {
+    await phpCsFixerInstaller(TEST_DIR);
+    expect(fs.existsSync(path.join(TEST_DIR, 'vendor/bin/php-cs-fixer.phar'))).toBeTruthy();
+  });
+
+  it('should format all php files', async () => {
+    const files = glob.globSync('**/*.php', { cwd: TEST_DIR });
+    expect(files.length).toBeGreaterThan(0);
+
+    for (const f of files) {
+      const file = path.join(TEST_DIR, f);
       const originalContent = fs.readFileSync(file, 'utf-8');
       await runPhpCsFixer(file);
       const modifiedContent = fs.readFileSync(file, 'utf-8');
       expect(modifiedContent).not.toBe(originalContent);
-    });
-  }
+    }
+  });
 });
