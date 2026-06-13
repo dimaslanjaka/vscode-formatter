@@ -2,21 +2,7 @@ import fs from 'fs-extra';
 import path from 'upath';
 import { phpCsFixerInstaller } from '../installer/php-cs-fixer-installer.mjs';
 import { log } from '../logs.mjs';
-import { getWorkspacePath, resolveExecutablePath, runCommand, spawnAsync } from './shared.js';
-
-export async function execAsyncCsFixer(cmd: string, args: string[]): Promise<void> {
-  const targetFile = args[args.length - 1];
-  const targetDir = path.dirname(targetFile);
-  const cacheFile = path.join(targetDir, '.php-cs-fixer.cache');
-
-  if (!fs.existsSync(cacheFile)) {
-    fs.ensureFileSync(cacheFile);
-    await log(`Created cache file: ${cacheFile}`);
-  }
-
-  const env = { ...process.env, PHP_CS_FIXER_IGNORE_ENV: '1' };
-  return runCommand(cmd, args, env);
-}
+import { getWorkspacePath, resolveExecutablePath, spawnAsync } from './shared.js';
 
 export async function runPhpCsFixer(file: string, options: { config?: string; cwd?: string } = {}) {
   const cwd = options.cwd || (await getWorkspacePath());
@@ -34,9 +20,14 @@ export async function runPhpCsFixer(file: string, options: { config?: string; cw
 
   await log('php-cs-fixer executable path', resolved);
 
+  const args = ['fix', '--quiet', file];
+  if (options.config) {
+    args.push('--config', options.config);
+  }
+
   if (executablePath.endsWith('.phar')) {
-    await spawnAsync('php', [executablePath, 'fix', file], { cwd, timeout: 30_000 });
+    await spawnAsync('php', [executablePath, ...args], { cwd, timeout: 30_000 });
     return;
   }
-  await spawnAsync(executablePath, ['fix', file], { cwd, timeout: 30_000 });
+  await spawnAsync(executablePath, args, { cwd, timeout: 30_000 });
 }

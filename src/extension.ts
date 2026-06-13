@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import fs from 'fs-extra';
-import { execAsyncCsFixer } from './spawner/php-cs-fixer.js';
+import { runPhpCsFixer } from './spawner/php-cs-fixer.js';
 import { execAsyncPhpcbf } from './spawner/phpcbf.js';
 import { log } from './logs.mjs';
 
@@ -17,34 +17,16 @@ export async function activate(context: vscode.ExtensionContext) {
         log(`Tool: ${tool}`);
 
         const filePath = document.fileName;
-        const tmpFile = filePath;
-
-        let cmd = '';
-        let args: string[] = [];
-
-        if (tool === 'phpcbf') {
-          // phpcbf
-          cmd = config.get('phpcbfPath') || 'phpcbf';
-          cmd = cmd.replace('${workspaceFolder}', vscode.workspace.workspaceFolders?.[0]?.uri.fsPath || '');
-          args = ['--no-patch', tmpFile];
-          log(`Command: ${cmd} ${args.join(' ')}`);
-        } else {
-          // php-cs-fixer
-          cmd = config.get('phpCsFixerPath') || 'php-cs-fixer';
-          cmd = cmd.replace('${workspaceFolder}', vscode.workspace.workspaceFolders?.[0]?.uri.fsPath || '');
-          args = ['fix', '--quiet', tmpFile];
-          log(`Command: ${cmd} ${args.join(' ')}`);
-        }
 
         try {
           log('Executing formatter...');
           if (tool === 'phpcbf') {
-            await execAsyncPhpcbf(cmd, args);
+            await execAsyncPhpcbf('phpcbf', ['--no-patch', filePath]);
           } else {
-            await execAsyncCsFixer(cmd, args);
+            await runPhpCsFixer(filePath);
           }
 
-          const newText = fs.readFileSync(tmpFile, 'utf8');
+          const newText = fs.readFileSync(filePath, 'utf8');
           log('Formatting complete.');
 
           return [vscode.TextEdit.replace(fullDocumentRange(document), newText)];
