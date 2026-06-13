@@ -10,4 +10,4 @@ const projectSettingsPath = path.resolve('.vscode/settings.json');
 
 const config = parse(fs.readFileSync(projectSettingsPath, 'utf-8'));
 const buildConfig = Object.assign(config, override);
-fs.writeFileSync(demoSettingsPath, JSON.stringify(buildConfig, null, 2));
+fs.outputFileSync(demoSettingsPath, JSON.stringify(buildConfig, null, 2));
