@@ -173,12 +173,7 @@ export interface ResolvedExecutable {
   args: string[];
 }
 
-export const SEARCH_DIRS = ['vendor/bin', 'venv/bin', '.venv/bin'];
 export const PHAR_EXT = '.phar';
-
-export function getSearchExtensions(): string[] {
-  return process.platform === 'win32' ? ['.bat', '.cmd', '.exe', ''] : [''];
-}
 
 export async function getWorkspacePath(): Promise<string> {
   const ws = await getWorkspace();
@@ -189,32 +184,14 @@ export const resolvedCache = new Map<string, ResolvedExecutable | null>();
 
 export async function resolveAndCache(cmd: string, args: string[]): Promise<ResolvedExecutable | null> {
   const rawName = path.basename(cmd);
-  const execName = rawName.replace(/\.phar$/i, '');
+  const execName = rawName.replace(/\.phar$/i, '').replace(/\.bat$|\.cmd$|\.exe$/i, '');
   const wsPath = await getWorkspacePath();
-  const extensions = getSearchExtensions();
-  const hasPharExt = rawName.toLowerCase().endsWith('.phar');
 
-  if (hasPharExt) {
-    const candidatePath = path.join(wsPath, 'vendor/bin', rawName);
-    if (fs.existsSync(candidatePath)) {
-      const filteredArgs = args.filter((arg) => arg !== '--no-patch');
-      return { type: 'phar', path: candidatePath, args: filteredArgs };
-    }
-  } else {
-    for (const dir of SEARCH_DIRS) {
-      for (const ext of extensions) {
-        const candidatePath = path.join(wsPath, dir, execName + ext);
-        if (fs.existsSync(candidatePath)) {
-          return { type: 'native', path: candidatePath, args };
-        }
-      }
-    }
-
-    const pharPath = path.join(wsPath, 'vendor/bin', execName + PHAR_EXT);
-    if (fs.existsSync(pharPath)) {
-      const filteredArgs = args.filter((arg) => arg !== '--no-patch');
-      return { type: 'phar', path: pharPath, args: filteredArgs };
-    }
+  // Always use phar from vendor/bin
+  const pharPath = path.join(wsPath, 'vendor/bin', execName + PHAR_EXT);
+  if (fs.existsSync(pharPath)) {
+    const filteredArgs = args.filter((arg) => arg !== '--no-patch');
+    return { type: 'phar', path: pharPath, args: filteredArgs };
   }
 
   return null;
