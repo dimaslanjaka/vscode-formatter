@@ -64,8 +64,9 @@ async function downloadFile(url, dest) {
 
 export async function blackInstaller(rootDir) {
   const { url, filename } = getBlackUrl();
-  const destPath = path.join(rootDir, VENDOR_DIR, filename);
+  const vendorDir = path.join(rootDir, VENDOR_DIR);
+  const destPath = path.join(vendorDir, filename);
 
-  await ensureDir(VENDOR_DIR);
+  await ensureDir(vendorDir);
   await downloadFile(url, destPath);
 }

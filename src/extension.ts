@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import fs from 'fs-extra';
 import { runPhpCsFixer } from './spawner/php-cs-fixer.js';
 import { runPhpcbf } from './spawner/phpcbf.js';
+import { runBlack } from './spawner/black.js';
 import { log } from './logs.mjs';
 
 export async function activate(context: vscode.ExtensionContext) {
@@ -10,7 +11,7 @@ export async function activate(context: vscode.ExtensionContext) {
   context.subscriptions.push(
     vscode.languages.registerDocumentFormattingEditProvider('php', {
       async provideDocumentFormattingEdits(document) {
-        log(`Formatting: ${document.fileName}`);
+        log(`Formatting PHP: ${document.fileName}`);
 
         const config = vscode.workspace.getConfiguration('VSCodeFormatter');
         const tool: string = config.get('phpToolFormatter')!;
@@ -19,7 +20,7 @@ export async function activate(context: vscode.ExtensionContext) {
         const filePath = document.fileName;
 
         try {
-          log('Executing formatter...');
+          log('Executing PHP formatter...');
           if (tool === 'phpcbf') {
             await runPhpcbf(filePath);
           } else {
@@ -27,12 +28,33 @@ export async function activate(context: vscode.ExtensionContext) {
           }
 
           const newText = fs.readFileSync(filePath, 'utf8');
-          log('Formatting complete.');
+          log('PHP Formatting complete.');
 
           return [vscode.TextEdit.replace(fullDocumentRange(document), newText)];
         } catch (e) {
           log(`Error: ${e}`);
-          vscode.window.showErrorMessage('Formatter error: ' + e);
+          vscode.window.showErrorMessage('PHP Formatter error: ' + e);
+          return [];
+        }
+      }
+    }),
+    vscode.languages.registerDocumentFormattingEditProvider('python', {
+      async provideDocumentFormattingEdits(document) {
+        log(`Formatting Python: ${document.fileName}`);
+
+        const filePath = document.fileName;
+
+        try {
+          log('Executing Python formatter (black)...');
+          await runBlack(filePath);
+
+          const newText = fs.readFileSync(filePath, 'utf8');
+          log('Python Formatting complete.');
+
+          return [vscode.TextEdit.replace(fullDocumentRange(document), newText)];
+        } catch (e) {
+          log(`Error: ${e}`);
+          vscode.window.showErrorMessage('Python Formatter error: ' + e);
           return [];
         }
       }

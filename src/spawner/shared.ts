@@ -194,13 +194,20 @@ export async function resolveAndCache(cmd: string, args: string[]): Promise<Reso
     return { type: 'phar', path: pharPath, args: filteredArgs };
   }
 
+  // Check for native executable in vendor/bin
+  const extension = process.platform === 'win32' ? '.exe' : '';
+  const nativePath = path.join(wsPath, 'vendor/bin', execName + extension);
+  if (fs.existsSync(nativePath)) {
+    return { type: 'native', path: nativePath, args };
+  }
+
   return null;
 }
 
 export async function resolveExecutablePath(cmd: string, args: string[] = []): Promise<ResolvedExecutable | null> {
   const rawName = path.basename(cmd);
   const cacheKey = rawName.replace(/\.phar$/i, '').replace(/\.bat$|\.cmd$|\.exe$/i, '');
-  if (!resolvedCache.has(cacheKey)) {
+  if (!resolvedCache.has(cacheKey) || resolvedCache.get(cacheKey) === null) {
     const result = await resolveAndCache(cmd, args);
     resolvedCache.set(cacheKey, result);
   }

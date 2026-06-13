@@ -8,7 +8,7 @@ const __dirname = path.dirname(__filename);
 
 const pythonFiles = {
   'ForLoop.py': `for i in range(10):
-print(i)
+    print(i)
 
 arr=[1,2,3,4,5]
 for j in range(len(arr)):
