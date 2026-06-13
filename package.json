@@ -76,7 +76,7 @@
     "compile": "npm run build",
     "test": "node --disable-warning=ExperimentalWarning --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --detectOpenHandles --config jest.config.mjs",
     "vscode:prepare": "npm run compile && node scripts/populate-demo.js",
-    "package": "npx -y @vscode/vsce package --yarn --no-dependencies",
+    "package": "npx -y @vscode/vsce package --yarn --no-dependencies && node scripts/post-package.mjs",
     "prepare": "husky"
   },
   "dependencies": {
