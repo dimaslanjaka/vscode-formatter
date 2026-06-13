@@ -79,3 +79,4 @@ demo/
 tmp/
 *.lock
 .yarn/
+bin/composer*
