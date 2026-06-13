@@ -1,5 +1,5 @@
-import path from 'path';
-import fs from 'fs';
+import path from 'upath';
+import fs from 'fs-extra';
 import { parse } from 'jsonc-parser';
 
 const override = {

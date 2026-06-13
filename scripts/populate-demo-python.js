@@ -1,11 +1,10 @@
-import path from 'node:path';
+import path from 'upath';
 import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-import { writeFileSync } from 'fs';
+import fs from 'fs-extra';
 import { demoFolder } from './env.js';
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = path.dirname(__filename);
 
 const pythonFiles = {
   'ForLoop.py': `for i in range(10):
@@ -146,7 +145,7 @@ print(f"Index: {index}")
 
 for (const [filename, content] of Object.entries(pythonFiles)) {
   const filePath = path.join(demoFolder, filename);
-  writeFileSync(filePath, content);
+  fs.writeFileSync(filePath, content);
   console.log(`Written: ${filename}`);
 }
 

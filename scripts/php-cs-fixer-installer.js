@@ -1,6 +1,6 @@
-import fs from 'fs';
+import fs from 'fs-extra';
 import https from 'https';
-import path from 'path';
+import path from 'upath';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);

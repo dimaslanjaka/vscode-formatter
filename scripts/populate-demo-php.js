@@ -1,14 +1,13 @@
 // Script to populate demo data
 
-import fs from 'node:fs';
-import path from 'node:path';
+import fs from 'fs-extra';
+import path from 'upath';
 import { demoFolder } from './env.js';
 import { writefile } from 'sbg-utility/dist/utils/index-exports';
 import { fileURLToPath } from 'url';
-import { dirname } from 'path';
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = path.dirname(__filename);
 
 const forLoopFile = path.join(demoFolder, 'ForLoop.php');
 const ifElseFile = path.join(demoFolder, 'IfElse.php');
