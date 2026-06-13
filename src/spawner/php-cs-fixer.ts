@@ -18,7 +18,7 @@ export async function runPhpCsFixer(file: string, options: { config?: string; cw
   const cacheFile = path.join(cwd, '.php-cs-fixer.cache');
   fs.ensureFileSync(cacheFile);
 
-  await log('php-cs-fixer executable path', resolved);
+  await log('php-cs-fixer executable path', executablePath);
 
   const args = ['fix', '--quiet', file];
   if (options.config) {

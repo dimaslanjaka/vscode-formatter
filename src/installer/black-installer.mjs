@@ -2,6 +2,7 @@ import fs from 'fs-extra';
 import { arch, platform } from 'node:os';
 import path from 'upath';
 import { pipeline } from 'node:stream/promises';
+import { log } from '../logs.mjs';
 
 const VENDOR_DIR = path.join('vendor', 'bin');
 const BLACK_VERSION = '26.5.1';
@@ -58,7 +59,7 @@ async function downloadFile(url, dest) {
     await fs.chmod(dest, 0o755);
   }
 
-  console.log(`Downloaded black to ${dest}`);
+  log(`Downloaded black to ${dest}`);
 }
 
 export async function blackInstaller(rootDir) {
